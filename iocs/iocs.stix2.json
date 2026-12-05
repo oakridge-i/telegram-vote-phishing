@@ -1,0 +1,1239 @@
+{
+  "type": "bundle",
+  "id": "bundle--b1b168a7-8507-5c67-8993-d77e5c418949",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "oakridge-i",
+      "identity_class": "individual"
+    },
+    {
+      "type": "campaign",
+      "spec_version": "2.1",
+      "id": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "Telegram vote-for-a-teacher phishing (vote-*.click)",
+      "description": "Fake award-vote landing pages that load a patched Telegram Web K client to take over Telegram accounts and steal Stars, gifts and crypto wallet logins.",
+      "first_seen": "2026-11-25T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--871147c5-1aef-5163-a859-2e5b29d0c6a0",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "landing+client: vote-yours.click",
+      "description": "Registered 2026-12-02 (Dynadot); Cloudflare DNS",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'vote-yours.click']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "landing+client"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--70eeae2d-932a-5edb-9ff7-1c0fef018ee8",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--871147c5-1aef-5163-a859-2e5b29d0c6a0",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--f473cb95-35e2-5c2f-965f-399ea822aecf",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "landing: vote-info.click",
+      "description": "Same campaign",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'vote-info.click']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "landing"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ac190c0c-63d7-5985-bdcc-dadf9301e90d",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--f473cb95-35e2-5c2f-965f-399ea822aecf",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--9fec5878-f86a-56fc-996b-69cf6faf32a7",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "landing: vote-into.click",
+      "description": "Same campaign",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'vote-into.click']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "landing"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--25b8059b-f4c6-5f46-aa0c-d572375b3beb",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--9fec5878-f86a-56fc-996b-69cf6faf32a7",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--a68165ad-5646-56aa-879a-678514fcc6d6",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "landing: vote-tour.click",
+      "description": "Same campaign",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'vote-tour.click']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "landing"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--3bf20156-c016-528b-a262-cfc5aca74d03",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--a68165ad-5646-56aa-879a-678514fcc6d6",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--069e7ec3-cd61-5c59-a448-d097902326e3",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "landing: vote-bing.click",
+      "description": "Same campaign",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'vote-bing.click']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "landing"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--3b501e99-6b14-5b5b-b556-31334e8c5fe7",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--069e7ec3-cd61-5c59-a448-d097902326e3",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--4d767399-ca5a-593f-8157-b57914ccd295",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "landing: vote-know.click",
+      "description": "Same campaign",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'vote-know.click']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "landing"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6e6c268e-6c1e-50fe-ad1f-8a54fc829e84",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--4d767399-ca5a-593f-8157-b57914ccd295",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--7d1cdded-eeaf-5d9a-b950-bb359d18d7a3",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "landing: vote-can.click",
+      "description": "Same campaign",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'vote-can.click']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "landing"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--64d59716-a23b-5930-90b9-962cd1bb8f21",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--7d1cdded-eeaf-5d9a-b950-bb359d18d7a3",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--1355df98-a377-5c5a-90e7-613c113a7cd8",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "landing: vote-cz.click",
+      "description": "Same campaign",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'vote-cz.click']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "landing"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--4e6cf193-c02c-55e7-8822-5077ddb05927",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--1355df98-a377-5c5a-90e7-613c113a7cd8",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--20b5c795-5c2f-5c24-9767-123d31c517e0",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "landing: vote-candy.click",
+      "description": "Same campaign",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'vote-candy.click']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "landing"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f93c1be3-38b1-5e81-a5e5-20e0c79ff4c4",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--20b5c795-5c2f-5c24-9767-123d31c517e0",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--772bf440-af92-5159-96cb-e0dcbc081b96",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "landing: vote-starr.click",
+      "description": "Same campaign",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'vote-starr.click']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "landing"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ec3bf670-e21f-5569-ae3a-6e399179fe30",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--772bf440-af92-5159-96cb-e0dcbc081b96",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--12c9ecaf-b5ed-5d91-b994-e00ca1762f13",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "landing: netgo.us",
+      "description": "Same campaign",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'netgo.us']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "landing"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ff414e94-61de-547b-9ac9-0f3dedc9c15f",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--12c9ecaf-b5ed-5d91-b994-e00ca1762f13",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--74567673-d939-58e2-9aa6-c68575dfcfdc",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "landing: aidetvous.com",
+      "description": "Same campaign",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'aidetvous.com']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "landing"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--3be766ec-aaba-5ae3-989f-bf9b7ef185a2",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--74567673-d939-58e2-9aa6-c68575dfcfdc",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--9c40a038-3542-5017-b33b-eb7dee630f09",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "ws-proxy: pluto.vote-yours.click",
+      "description": "Go relay, fake Server: nginx/0.3.33, /apiws",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'pluto.vote-yours.click']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "ws-proxy"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--24da9846-27ce-5cd7-a6bd-442f5dc5fef6",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--9c40a038-3542-5017-b33b-eb7dee630f09",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--bbfbbc15-d589-5726-b275-60d2b0217d9c",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "ws-proxy: venus.vote-yours.click",
+      "description": "Go relay, fake Server: nginx/0.3.33, /apiws",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'venus.vote-yours.click']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "ws-proxy"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--b7f9299c-8904-56bf-af2f-f330f564e0df",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--bbfbbc15-d589-5726-b275-60d2b0217d9c",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--0db1e337-2478-555f-82ff-a4d908c7343d",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "ws-proxy: aurora.vote-yours.click",
+      "description": "Go relay, fake Server: nginx/0.3.33, /apiws",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'aurora.vote-yours.click']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "ws-proxy"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--57ffc20c-769a-55c4-8857-09726dd1d6cf",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--0db1e337-2478-555f-82ff-a4d908c7343d",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--986e3ede-27ff-50d2-b400-2ef9963ffac4",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "ws-proxy: vesta.vote-yours.click",
+      "description": "Go relay, fake Server: nginx/0.3.33, /apiws",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'vesta.vote-yours.click']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "ws-proxy"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f873eaae-3907-5e7a-a333-5ca045e44eec",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--986e3ede-27ff-50d2-b400-2ef9963ffac4",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--f1f65254-8928-5a6f-be11-b70985a1bef3",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "ws-proxy: flora.vote-yours.click",
+      "description": "Go relay, fake Server: nginx/0.3.33, /apiws",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'flora.vote-yours.click']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "ws-proxy"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--3740d4d3-c3c4-577b-8035-5f29577f9262",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--f1f65254-8928-5a6f-be11-b70985a1bef3",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--0040f8cf-a0d3-5c49-8ac8-2eb261ce3a12",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "ws-proxy: kws1.vote-yours.click",
+      "description": "From CT logs",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'kws1.vote-yours.click']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "ws-proxy"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--a7e509fc-b7d9-51b3-9621-67fe3b7ad841",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--0040f8cf-a0d3-5c49-8ac8-2eb261ce3a12",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--dfa453bb-6804-5b7a-a59f-0f1c5e8cfe8a",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "ws-proxy: kws2.vote-yours.click",
+      "description": "From CT logs",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'kws2.vote-yours.click']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "ws-proxy"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f2918ee1-ae7d-5d60-8015-bd54a8d0fe09",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--dfa453bb-6804-5b7a-a59f-0f1c5e8cfe8a",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--2cc36c6f-1562-52cc-ac49-9b3ade9f6da5",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "ws-proxy: kws3.vote-yours.click",
+      "description": "From CT logs",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'kws3.vote-yours.click']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "ws-proxy"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--daa9c6b1-2fd8-5bc3-8b3b-8104062a8f69",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--2cc36c6f-1562-52cc-ac49-9b3ade9f6da5",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--85167b08-3c76-5658-bdee-1484db355a5f",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "ws-proxy: kws4.vote-yours.click",
+      "description": "From CT logs",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'kws4.vote-yours.click']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "ws-proxy"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f9485040-2d4e-5891-9721-d6b172b88c6f",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--85167b08-3c76-5658-bdee-1484db355a5f",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--1bc216cd-5f91-5e95-b001-876c3fd2ad39",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "ws-proxy: kws5.vote-yours.click",
+      "description": "From CT logs",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'kws5.vote-yours.click']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "ws-proxy"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--185171e3-b34e-5e64-9bcf-c2e432c6543d",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--1bc216cd-5f91-5e95-b001-876c3fd2ad39",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--11d02c8e-833f-5f2a-a112-a0d24cede234",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "front: 193.148.56.112",
+      "description": "Neterra Ltd, AS218688, BG; landing, client and proxies",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '193.148.56.112']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "front"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ef5d48ea-3f44-5abe-85f1-b6289a3785b5",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--11d02c8e-833f-5f2a-a112-a0d24cede234",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--eae9b9be-9a08-5103-800d-83c4d7ae9086",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "backend: 45.86.153.140",
+      "description": "Calibour Ltd; Caddy -> nginx -> PHP; /auth/ /logs/ /api.php",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '45.86.153.140']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "backend"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e3004edc-653c-59c0-8422-54d90fe7315d",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--eae9b9be-9a08-5103-800d-83c4d7ae9086",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--8c583235-004c-5763-aeb1-83803acfa649",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "landing: https://vote-yours.click/pedagogsaratov",
+      "description": "Lure: 'best teacher', Saratov",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://vote-yours.click/pedagogsaratov']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "landing"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--84eab597-7a66-5922-b361-8ca7567adf29",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--8c583235-004c-5763-aeb1-83803acfa649",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--fa4bbf3a-88bb-5c3c-8283-ee8e96e601e5",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "client: https://vote-yours.click/pedagogsaratov/dzBPF65",
+      "description": "Fake Telegram Web (needs landing Referer + cookie)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://vote-yours.click/pedagogsaratov/dzBPF65']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "client"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--40ad745f-5359-5a9c-9c16-fe43984c3389",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--fa4bbf3a-88bb-5c3c-8283-ee8e96e601e5",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--956dbbde-4d41-5133-8fa9-69f449e5486c",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "slug: ^https?://[^/]+/pedagogsaratov(/|$)",
+      "description": "Lure slug",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value MATCHES '^https?://[^/]+/pedagogsaratov(/|$)']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "slug"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ce450351-26b3-55b1-a4f8-ba72bdaa8e3c",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--956dbbde-4d41-5133-8fa9-69f449e5486c",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--b3a407ad-ecf0-5613-aed2-7cec995ad135",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "slug: ^https?://[^/]+/teachermatematiki(/|$)",
+      "description": "Lure slug",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value MATCHES '^https?://[^/]+/teachermatematiki(/|$)']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "slug"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--c04fba1c-564e-5fec-90d0-5452e808efb9",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--b3a407ad-ecf0-5613-aed2-7cec995ad135",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--0a77c0f6-0ead-57dc-ad3d-605bd4e05649",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "slug: ^https?://[^/]+/labdiagnost(/|$)",
+      "description": "Lure slug",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value MATCHES '^https?://[^/]+/labdiagnost(/|$)']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "slug"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--26884d75-1894-56db-aa88-c749868ff800",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--0a77c0f6-0ead-57dc-ad3d-605bd4e05649",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--b4c799ce-a29a-5dd0-ac6f-b07486a5f16c",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "client-assets: ^https?://[^/]+/[0-9a-f]{64}/[A-Za-z0-9]{7}/",
+      "description": "Per-deployment asset directory set via <base href>; char set of the 7-char part assumed alphanumeric",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value MATCHES '^https?://[^/]+/[0-9a-f]{64}/[A-Za-z0-9]{7}/']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "client-assets"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6e5bf7e8-f513-5db8-ba34-84c652a5e0bb",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--b4c799ce-a29a-5dd0-ac6f-b07486a5f16c",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--39144f2f-af6c-509c-ba52-f208b5961b5d",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "exfil: ^https?://[^/]+/[A-Za-z0-9]{5}/settings/[A-Za-z0-9]{6}$",
+      "description": "POST, body disguised as image, XOR; randomised per victim; char set assumed alphanumeric",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value MATCHES '^https?://[^/]+/[A-Za-z0-9]{5}/settings/[A-Za-z0-9]{6}$']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "exfil"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9ebbb8af-cd35-576d-b9b3-0e3673a64c42",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--39144f2f-af6c-509c-ba52-f208b5961b5d",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--a1b54ef5-b857-51ee-9730-0b852ff88986",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "ws-proxy: ^wss?://[a-z0-9]+\\.vote-[a-z]{2,6}\\.click/apiw(s|1)",
+      "description": "Relay on a campaign domain; /apiws and /apiw1 alone are legitimate Telegram paths",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value MATCHES '^wss?://[a-z0-9]+\\\\.vote-[a-z]{2,6}\\\\.click/apiw(s|1)']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "ws-proxy"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--13fca92f-d63b-5cf2-a731-5a76c024aa71",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--a1b54ef5-b857-51ee-9730-0b852ff88986",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--0aff28cf-4a22-5e4f-bbde-6de2c88234dd",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "ws-proxy: ^https?://[a-z0-9]+\\.vote-[a-z]{2,6}\\.click/health$",
+      "description": "Returns 200 'OK' on proxy hosts",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value MATCHES '^https?://[a-z0-9]+\\\\.vote-[a-z]{2,6}\\\\.click/health$']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "ws-proxy"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--31edddfb-acc5-57f1-892b-5c4955be0314",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--0aff28cf-4a22-5e4f-bbde-6de2c88234dd",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--8706b4a7-2715-592f-95ad-496d182b9fa1",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "client: ea3c6c57e3b6dcdd.js",
+      "description": "Patched Web K worker chunk, ~5.7 MB",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:name = 'ea3c6c57e3b6dcdd.js']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-05T00:00:00.000Z",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "labels": [
+        "client"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--c3525a9c-04c3-5ef2-9ac4-2de7d002c919",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--8706b4a7-2715-592f-95ad-496d182b9fa1",
+      "target_ref": "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb"
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--24898b04-3dc0-564c-8e2b-510204c67a15",
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "name": "Telegram vote-for-a-teacher phishing campaign",
+      "published": "2026-12-05T00:00:00.000Z",
+      "report_types": [
+        "campaign",
+        "indicator"
+      ],
+      "object_refs": [
+        "campaign--cc8fd5d8-572d-590c-b553-148d1575c4fc",
+        "indicator--871147c5-1aef-5163-a859-2e5b29d0c6a0",
+        "relationship--70eeae2d-932a-5edb-9ff7-1c0fef018ee8",
+        "indicator--f473cb95-35e2-5c2f-965f-399ea822aecf",
+        "relationship--ac190c0c-63d7-5985-bdcc-dadf9301e90d",
+        "indicator--9fec5878-f86a-56fc-996b-69cf6faf32a7",
+        "relationship--25b8059b-f4c6-5f46-aa0c-d572375b3beb",
+        "indicator--a68165ad-5646-56aa-879a-678514fcc6d6",
+        "relationship--3bf20156-c016-528b-a262-cfc5aca74d03",
+        "indicator--069e7ec3-cd61-5c59-a448-d097902326e3",
+        "relationship--3b501e99-6b14-5b5b-b556-31334e8c5fe7",
+        "indicator--4d767399-ca5a-593f-8157-b57914ccd295",
+        "relationship--6e6c268e-6c1e-50fe-ad1f-8a54fc829e84",
+        "indicator--7d1cdded-eeaf-5d9a-b950-bb359d18d7a3",
+        "relationship--64d59716-a23b-5930-90b9-962cd1bb8f21",
+        "indicator--1355df98-a377-5c5a-90e7-613c113a7cd8",
+        "relationship--4e6cf193-c02c-55e7-8822-5077ddb05927",
+        "indicator--20b5c795-5c2f-5c24-9767-123d31c517e0",
+        "relationship--f93c1be3-38b1-5e81-a5e5-20e0c79ff4c4",
+        "indicator--772bf440-af92-5159-96cb-e0dcbc081b96",
+        "relationship--ec3bf670-e21f-5569-ae3a-6e399179fe30",
+        "indicator--12c9ecaf-b5ed-5d91-b994-e00ca1762f13",
+        "relationship--ff414e94-61de-547b-9ac9-0f3dedc9c15f",
+        "indicator--74567673-d939-58e2-9aa6-c68575dfcfdc",
+        "relationship--3be766ec-aaba-5ae3-989f-bf9b7ef185a2",
+        "indicator--9c40a038-3542-5017-b33b-eb7dee630f09",
+        "relationship--24da9846-27ce-5cd7-a6bd-442f5dc5fef6",
+        "indicator--bbfbbc15-d589-5726-b275-60d2b0217d9c",
+        "relationship--b7f9299c-8904-56bf-af2f-f330f564e0df",
+        "indicator--0db1e337-2478-555f-82ff-a4d908c7343d",
+        "relationship--57ffc20c-769a-55c4-8857-09726dd1d6cf",
+        "indicator--986e3ede-27ff-50d2-b400-2ef9963ffac4",
+        "relationship--f873eaae-3907-5e7a-a333-5ca045e44eec",
+        "indicator--f1f65254-8928-5a6f-be11-b70985a1bef3",
+        "relationship--3740d4d3-c3c4-577b-8035-5f29577f9262",
+        "indicator--0040f8cf-a0d3-5c49-8ac8-2eb261ce3a12",
+        "relationship--a7e509fc-b7d9-51b3-9621-67fe3b7ad841",
+        "indicator--dfa453bb-6804-5b7a-a59f-0f1c5e8cfe8a",
+        "relationship--f2918ee1-ae7d-5d60-8015-bd54a8d0fe09",
+        "indicator--2cc36c6f-1562-52cc-ac49-9b3ade9f6da5",
+        "relationship--daa9c6b1-2fd8-5bc3-8b3b-8104062a8f69",
+        "indicator--85167b08-3c76-5658-bdee-1484db355a5f",
+        "relationship--f9485040-2d4e-5891-9721-d6b172b88c6f",
+        "indicator--1bc216cd-5f91-5e95-b001-876c3fd2ad39",
+        "relationship--185171e3-b34e-5e64-9bcf-c2e432c6543d",
+        "indicator--11d02c8e-833f-5f2a-a112-a0d24cede234",
+        "relationship--ef5d48ea-3f44-5abe-85f1-b6289a3785b5",
+        "indicator--eae9b9be-9a08-5103-800d-83c4d7ae9086",
+        "relationship--e3004edc-653c-59c0-8422-54d90fe7315d",
+        "indicator--8c583235-004c-5763-aeb1-83803acfa649",
+        "relationship--84eab597-7a66-5922-b361-8ca7567adf29",
+        "indicator--fa4bbf3a-88bb-5c3c-8283-ee8e96e601e5",
+        "relationship--40ad745f-5359-5a9c-9c16-fe43984c3389",
+        "indicator--956dbbde-4d41-5133-8fa9-69f449e5486c",
+        "relationship--ce450351-26b3-55b1-a4f8-ba72bdaa8e3c",
+        "indicator--b3a407ad-ecf0-5613-aed2-7cec995ad135",
+        "relationship--c04fba1c-564e-5fec-90d0-5452e808efb9",
+        "indicator--0a77c0f6-0ead-57dc-ad3d-605bd4e05649",
+        "relationship--26884d75-1894-56db-aa88-c749868ff800",
+        "indicator--b4c799ce-a29a-5dd0-ac6f-b07486a5f16c",
+        "relationship--6e5bf7e8-f513-5db8-ba34-84c652a5e0bb",
+        "indicator--39144f2f-af6c-509c-ba52-f208b5961b5d",
+        "relationship--9ebbb8af-cd35-576d-b9b3-0e3673a64c42",
+        "indicator--a1b54ef5-b857-51ee-9730-0b852ff88986",
+        "relationship--13fca92f-d63b-5cf2-a731-5a76c024aa71",
+        "indicator--0aff28cf-4a22-5e4f-bbde-6de2c88234dd",
+        "relationship--31edddfb-acc5-57f1-892b-5c4955be0314",
+        "indicator--8706b4a7-2715-592f-95ad-496d182b9fa1",
+        "relationship--c3525a9c-04c3-5ef2-9ac4-2de7d002c919"
+      ],
+      "created_by_ref": "identity--29c0e131-64b0-527f-a60f-023a6be090bb",
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ]
+    }
+  ]
+}

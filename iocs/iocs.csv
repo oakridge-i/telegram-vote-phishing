@@ -1,0 +1,39 @@
+type,value,role,observed,notes
+domain,vote-yours.click,landing+client,2026-12-05,"Registered 2026-12-02 (Dynadot); Cloudflare DNS"
+domain,vote-info.click,landing,2026-12-05,Same campaign
+domain,vote-into.click,landing,2026-12-05,Same campaign
+domain,vote-tour.click,landing,2026-12-05,Same campaign
+domain,vote-bing.click,landing,2026-12-05,Same campaign
+domain,vote-know.click,landing,2026-12-05,Same campaign
+domain,vote-can.click,landing,2026-12-05,Same campaign
+domain,vote-cz.click,landing,2026-12-05,Same campaign
+domain,vote-candy.click,landing,2026-12-05,Same campaign
+domain,vote-starr.click,landing,2026-12-05,Same campaign
+domain,netgo.us,landing,2026-12-05,Same campaign
+domain,aidetvous.com,landing,2026-12-05,Same campaign
+domain,pluto.vote-yours.click,ws-proxy,2026-12-05,"Go relay, fake Server: nginx/0.3.33, /apiws"
+domain,venus.vote-yours.click,ws-proxy,2026-12-05,"Go relay, fake Server: nginx/0.3.33, /apiws"
+domain,aurora.vote-yours.click,ws-proxy,2026-12-05,"Go relay, fake Server: nginx/0.3.33, /apiws"
+domain,vesta.vote-yours.click,ws-proxy,2026-12-05,"Go relay, fake Server: nginx/0.3.33, /apiws"
+domain,flora.vote-yours.click,ws-proxy,2026-12-05,"Go relay, fake Server: nginx/0.3.33, /apiws"
+domain,kws1.vote-yours.click,ws-proxy,2026-12-05,From CT logs
+domain,kws2.vote-yours.click,ws-proxy,2026-12-05,From CT logs
+domain,kws3.vote-yours.click,ws-proxy,2026-12-05,From CT logs
+domain,kws4.vote-yours.click,ws-proxy,2026-12-05,From CT logs
+domain,kws5.vote-yours.click,ws-proxy,2026-12-05,From CT logs
+ipv4,193.148.56.112,front,2026-12-05,"Neterra Ltd, AS218688, BG; landing, client and proxies"
+ipv4,45.86.153.140,backend,2026-12-05,"Calibour Ltd; Caddy -> nginx -> PHP; /auth/ /logs/ /api.php"
+url,https://vote-yours.click/pedagogsaratov,landing,2026-12-05,"Lure: 'best teacher', Saratov"
+url,https://vote-yours.click/pedagogsaratov/dzBPF65,client,2026-12-05,Fake Telegram Web (needs landing Referer + cookie)
+url-pattern,"^https?://[^/]+/pedagogsaratov(/|$)",slug,2026-12-05,Lure slug
+url-pattern,"^https?://[^/]+/teachermatematiki(/|$)",slug,2026-12-05,Lure slug
+url-pattern,"^https?://[^/]+/labdiagnost(/|$)",slug,2026-12-05,Lure slug
+url-pattern,"^https?://[^/]+/[0-9a-f]{64}/[A-Za-z0-9]{7}/",client-assets,2026-12-05,"Per-deployment asset directory set via <base href>; char set of the 7-char part assumed alphanumeric"
+url-pattern,"^https?://[^/]+/[A-Za-z0-9]{5}/settings/[A-Za-z0-9]{6}$",exfil,2026-12-05,"POST, body disguised as image, XOR; randomised per victim; char set assumed alphanumeric"
+url-pattern,"^wss?://[a-z0-9]+\.vote-[a-z]{2,6}\.click/apiw(s|1)",ws-proxy,2026-12-05,"Relay on a campaign domain; /apiws and /apiw1 alone are legitimate Telegram paths"
+url-pattern,"^https?://[a-z0-9]+\.vote-[a-z]{2,6}\.click/health$",ws-proxy,2026-12-05,Returns 200 'OK' on proxy hosts
+http-header,Server: nginx/0.3.33,ws-proxy,2026-12-05,Fake header from a Go server
+http-body,Failed to connect to upstream,ws-proxy,2026-12-05,502 body on WS upgrade when upstream is down
+filename,ea3c6c57e3b6dcdd.js,client,2026-12-05,"Patched Web K worker chunk, ~5.7 MB"
+string,b18441a1ff607e10a989891a5462e627,client,2026-12-05,"Public Telegram Desktop app_hash; suspicious only when written to localStorage by a web page"
+string,app_id 2040,client,2026-12-05,"Public Telegram Desktop api_id; session shows as Telegram Desktop on Windows"

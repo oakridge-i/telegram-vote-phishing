@@ -1,0 +1,34 @@
+title: Telegram Vote-for-a-Teacher Phishing Infrastructure Access
+id: 8b4f2c6e-1d3a-4e7b-9c5f-2a6d8e0b7f13
+status: experimental
+description: |
+    Detects web traffic to known infrastructure of the "vote for a teacher"
+    Telegram phishing campaign (vote-*.click and related domains, front and
+    backend IPs).
+references:
+    - https://github.com/oakridge-i/telegram-vote-phishing
+author: oakridge-i
+date: 2026-12-05
+tags:
+    - attack.initial-access
+    - attack.t1566.003
+    - attack.credential-access
+    - attack.t1111
+logsource:
+    category: proxy
+detection:
+    campaign_host_re:
+        cs-host|re: '(^|\.)vote-[a-z]{2,6}\.click$'
+    campaign_host:
+        cs-host|endswith:
+            - 'netgo.us'
+            - 'aidetvous.com'
+    campaign_ip:
+        dst_ip:
+            - '193.148.56.112'
+            - '45.86.153.140'
+    condition: 1 of campaign_*
+falsepositives:
+    - Researchers and sandboxes visiting the campaign
+    - An unrelated legitimate site on a vote-*.click domain (check the domain list in iocs/iocs.csv)
+level: high

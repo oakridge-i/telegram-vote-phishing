@@ -1,0 +1,42 @@
+title: Telegram Vote-for-a-Teacher Phishing Kit URL Patterns
+id: 0e7a9d34-5c21-4f86-b3e8-6a1f4c9d2b57
+related:
+    - id: 8b4f2c6e-1d3a-4e7b-9c5f-2a6d8e0b7f13
+      type: similar
+status: experimental
+description: |
+    Hunting rule for new domains of the "vote for a teacher" Telegram phishing
+    kit: the per-deployment asset directory, the exfiltration endpoint and the
+    relay paths copied from Telegram. Telegram's own hosts are excluded.
+    Patterns are generic enough to hit unrelated sites; use for hunting, not
+    for blocking.
+references:
+    - https://github.com/oakridge-i/telegram-vote-phishing
+author: oakridge-i
+date: 2026-12-05
+tags:
+    - attack.credential-access
+    - attack.t1056.003
+    - attack.exfiltration
+    - attack.t1041
+    - attack.command-and-control
+    - attack.t1090.002
+logsource:
+    category: proxy
+detection:
+    kit_paths:
+        c-uri|re:
+            - '^/[0-9a-f]{64}/[A-Za-z0-9]{7}/'
+            - '^/[A-Za-z0-9]{5}/settings/[A-Za-z0-9]{6}$'
+            - '^/(pedagogsaratov|teachermatematiki|labdiagnost)(/|$)'
+    relay_paths:
+        c-uri|re: '^/apiw(s|1)'
+    telegram:
+        cs-host|endswith:
+            - 'telegram.org'
+            - 't.me'
+    condition: (kit_paths or relay_paths) and not telegram
+falsepositives:
+    - Unrelated web apps with similar random path layouts
+    - Third-party Telegram clients or MTProto proxies using /apiws
+level: low
