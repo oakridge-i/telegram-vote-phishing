@@ -20,9 +20,13 @@ detection:
     campaign_host_re:
         cs-host|re: '(^|\.)vote-[a-z]{2,6}\.click$'
     campaign_host:
-        cs-host|endswith:
+        cs-host:
             - 'netgo.us'
             - 'aidetvous.com'
+    campaign_host_sub:
+        cs-host|endswith:
+            - '.netgo.us'
+            - '.aidetvous.com'
     campaign_ip:
         dst_ip:
             - '193.148.56.112'

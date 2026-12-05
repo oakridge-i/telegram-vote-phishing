@@ -24,18 +24,26 @@ tags:
 logsource:
     category: proxy
 detection:
+    # c-uri holds a bare path or a full URL depending on the log source,
+    # so the patterns are not anchored to the start of the field.
     kit_paths:
         c-uri|re:
-            - '^/[0-9a-f]{64}/[A-Za-z0-9]{7}/'
-            - '^/[A-Za-z0-9]{5}/settings/[A-Za-z0-9]{6}$'
-            - '^/(pedagogsaratov|teachermatematiki|labdiagnost)(/|$)'
+            - '/[0-9a-f]{64}/[A-Za-z0-9]{7}/'
+            - '/[A-Za-z0-9]{5}/settings/[A-Za-z0-9]{6}([?]|$)'
+            - '/(pedagogsaratov|teachermatematiki|labdiagnost)(/|[?]|$)'
     relay_paths:
-        c-uri|re: '^/apiw(s|1)'
-    telegram:
-        cs-host|endswith:
+        c-uri|re: '/apiw(s|1)(/|[?]|$)'
+    # Exact Telegram hosts only: a plain "endswith telegram.org" would also
+    # exclude look-alikes such as web-telegram.org.
+    telegram_exact:
+        cs-host:
             - 'telegram.org'
             - 't.me'
-    condition: (kit_paths or relay_paths) and not telegram
+    telegram_sub:
+        cs-host|endswith:
+            - '.telegram.org'
+            - '.t.me'
+    condition: (kit_paths or relay_paths) and not 1 of telegram_*
 falsepositives:
     - Unrelated web apps with similar random path layouts
     - Third-party Telegram clients or MTProto proxies using /apiws

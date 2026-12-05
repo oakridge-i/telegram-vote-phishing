@@ -40,13 +40,17 @@ Confirm a hit by checking that `GET /health` returns `200` with the body `OK`, a
 
 ## Proxy and web gateway logs
 
+Patterns are not anchored, because the URI field holds a bare path in some log sources and a full URL in others.
+
 | What | Pattern |
 |---|---|
-| Client assets | `^/[0-9a-f]{64}/[A-Za-z0-9]{7}/` |
-| Exfiltration (POST) | `^/[A-Za-z0-9]{5}/settings/[A-Za-z0-9]{6}$` |
-| Relay | `^/apiw(s\|1)` on a host that is **not** `*.telegram.org` |
+| Client assets | `/[0-9a-f]{64}/[A-Za-z0-9]{7}/` |
+| Exfiltration (POST) | `/[A-Za-z0-9]{5}/settings/[A-Za-z0-9]{6}([?]\|$)` |
+| Relay | `/apiw(s\|1)(/\|[?]\|$)` on a host that is not exactly `telegram.org` / `t.me` or a subdomain of them |
 
-Sigma rules: [`sigma/`](sigma/). YARA rules for the served HTML / JS: [`yara/`](yara/).
+Exclude Telegram by exact host or `.telegram.org` suffix, never by a bare `telegram.org` suffix: that would also hide look-alikes such as `web-telegram.org`.
+
+Sigma rules: [`sigma/`](sigma/) (tested by [`tests/test_sigma.py`](../tests/test_sigma.py)). YARA rules for the served HTML / JS: [`yara/`](yara/).
 
 ## Telegram-side signals (for Telegram and platform defenders)
 

@@ -42,7 +42,7 @@ flowchart LR
 | [`iocs/iocs.csv`](iocs/iocs.csv) | Indicators of compromise (domains, IPs, URL patterns, strings) |
 | [`iocs/iocs.stix2.json`](iocs/iocs.stix2.json) | The same indicators as a STIX 2.1 bundle |
 | [`detection/yara/`](detection/yara/) | YARA rules for the landing page, the bootstrap and the patched worker |
-| [`tests/test_yara.py`](tests/test_yara.py) | Compiles the YARA rules and checks them on synthetic matches and Telegram look-alikes |
+| [`tests/`](tests/) | `test_yara.py` compiles the YARA rules, `test_sigma.py` runs the Sigma rules over sample proxy events; both include Telegram look-alikes that must not be missed or excluded |
 | [`detection/sigma/`](detection/sigma/) | Sigma rule for proxy / web gateway logs |
 | [`detection/hunting.md`](detection/hunting.md) | Queries for urlscan, crt.sh, Censys / Shodan and log search |
 | [`victim-guide/`](victim-guide/) | What to do if you entered your code on such a page ([English](victim-guide/README.md), [Русский](victim-guide/README.ru.md)) |
