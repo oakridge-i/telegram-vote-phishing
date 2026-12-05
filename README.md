@@ -69,11 +69,14 @@ Full list: [`iocs/iocs.csv`](iocs/iocs.csv).
 | Where | Date | Status |
 |---|---|---|
 | Dynadot (registrar) | 2026-12-05 | Reported |
+| Neterra (hosting, 193.148.56[.]112) | 2026-12-05 | Reported |
+| Calibour (hosting, 45.86.153[.]140) | 2026-12-05 | Reported |
 | Cloudflare (DNS) | 2026-12-05 | Reported |
 | Google Safe Browsing | 2026-12-05 | Reported |
 | Netcraft | 2026-12-05 | Reported |
 | urlscan.io (public scan) | 2026-12-05 | Submitted |
 | Telegram | 2026-12-05 | Reported |
+| APWG | 2026-12-05 | Reported |
 
 This table will be updated as the domains go down.
 
