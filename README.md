@@ -71,7 +71,7 @@ Full list: [`iocs/iocs.csv`](iocs/iocs.csv).
 | Dynadot (registrar) | 2026-12-05 | Reported |
 | Neterra (hosting, 193.148.56[.]112) | 2026-12-05 | Reported |
 | Calibour (hosting, 45.86.153[.]140) | 2026-12-05 | Reported |
-| Cloudflare (DNS) | 2026-12-05 | Reported |
+| Cloudflare (DNS) | 2026-12-05 | Acknowledged, forwarded for review (2026-12-05) |
 | Google Safe Browsing | 2026-12-05 | Reported |
 | Netcraft | 2026-12-05 | Reported |
 | urlscan.io (public scan) | 2026-12-05 | Submitted |
