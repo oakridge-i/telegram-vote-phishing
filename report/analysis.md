@@ -64,7 +64,7 @@ flowchart TB
   - `/teachermatematiki`: "best maths teacher"
   - `/labdiagnost`: "best lab diagnostician"
 - Any sub-path under the slug returns the same landing page, so links can carry per-victim tails without breaking.
-- The landing page is a static "Voting. Best Teacher 2026" mock-up. The vote button opens a modal with **"Войти через Telegram"** ("Log in via Telegram"), which runs `location.href = '/<slug>/<6 chars>'`.
+- The landing page is a static "Voting. Best Teacher 2026" mock-up. The vote button opens a modal with **"Войти через Telegram"** ("Log in via Telegram"), which runs `location.href = '/<slug>/<token>'`, where `<token>` is a short random string (7 characters in the observed sample, `dzBPF65`).
 
 ## 3. Cloaking
 
@@ -74,8 +74,8 @@ The site tries hard to look empty to anyone who is not a victim:
 |---|---|
 | `/` or any unknown path | `302 Location: https://www.google.com` |
 | `/<slug>` | Landing page |
-| `/<slug>/<6 chars>` **without** a `Referer` from the landing page or without its cookie | Not the client |
-| `/<slug>/<6 chars>` with both | Fake Telegram Web |
+| `/<slug>/<token>` **without** a `Referer` from the landing page or without its cookie | Not the client |
+| `/<slug>/<token>` with both | Fake Telegram Web |
 | `/auth/` without an operator session | `302` to Google, no login form |
 
 So a scanner or a moderator who opens only the domain root sees Google. The fake client appears only for a browser that went through the landing page first. The static chunks of the client are served **without** the cookie check, which is what made the client available for static analysis.

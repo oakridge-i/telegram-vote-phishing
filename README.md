@@ -25,7 +25,7 @@ Analysis of an active phishing campaign that steals Telegram accounts through a 
 ```mermaid
 flowchart LR
     A["Message from a<br/>compromised contact"] --> B["Landing page<br/>/&lt;slug&gt;<br/>fake vote"]
-    B -->|"Log in with Telegram"| C["/&lt;slug&gt;/&lt;6 chars&gt;<br/>patched Web K"]
+    B -->|"Log in with Telegram"| C["/&lt;slug&gt;/&lt;token&gt;<br/>patched Web K"]
     C -->|"MTProto"| D["Telegram DC<br/>(real login)"]
     C -.->|"DC unreachable<br/>after 5 s"| E["Fallback WS proxies<br/>pluto / venus / ... /apiws"]
     E --> D
@@ -41,7 +41,8 @@ flowchart LR
 | [`report/attack-mapping.md`](report/attack-mapping.md) | MITRE ATT&CK mapping |
 | [`iocs/iocs.csv`](iocs/iocs.csv) | Indicators of compromise (domains, IPs, URL patterns, strings) |
 | [`iocs/iocs.stix2.json`](iocs/iocs.stix2.json) | The same indicators as a STIX 2.1 bundle |
-| [`detection/yara/`](detection/yara/) | YARA rules for the landing bootstrap and the patched worker |
+| [`detection/yara/`](detection/yara/) | YARA rules for the landing page, the bootstrap and the patched worker |
+| [`tests/test_yara.py`](tests/test_yara.py) | Compiles the YARA rules and checks them on synthetic matches and Telegram look-alikes |
 | [`detection/sigma/`](detection/sigma/) | Sigma rule for proxy / web gateway logs |
 | [`detection/hunting.md`](detection/hunting.md) | Queries for urlscan, crt.sh, Censys / Shodan and log search |
 | [`victim-guide/`](victim-guide/) | What to do if you entered your code on such a page ([English](victim-guide/README.md), [Русский](victim-guide/README.ru.md)) |

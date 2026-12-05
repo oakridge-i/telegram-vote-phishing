@@ -4,7 +4,9 @@
    License: CC BY 4.0
 
    Written from static analysis of the files the campaign served on
-   2026-12-05. Not yet tested against a large corpus: expect to tune.
+   2026-12-05. Compiles with YARA 4.5.4 and passes the synthetic
+   positive/negative cases in tests/test_yara.py. Not yet tested against
+   a large corpus of real samples: expect to tune.
    Scan HTML / JS as served (or from a proxy / urlscan download).
 */
 
@@ -62,7 +64,7 @@ rule TG_Vote_Phish_Patched_Worker
 rule TG_Vote_Phish_Landing
 {
     meta:
-        description = "Fake award-vote landing page with a 'log in via Telegram' modal leading to /<slug>/<6 chars>"
+        description = "Fake award-vote landing page with a 'log in via Telegram' modal leading to /<slug>/<short token>"
         author = "oakridge-i"
         date = "2026-12-05"
         reference = "https://github.com/oakridge-i/telegram-vote-phishing"
@@ -73,7 +75,7 @@ rule TG_Vote_Phish_Landing
         $vote_ru  = "Голосование"
         $tg_login = "Войти через Telegram"
         $best     = "Лучш"
-        $jump     = /location\.href\s*=\s*['"]\/[a-z]{4,30}\/[A-Za-z0-9]{6}['"]/ ascii
+        $jump     = /location\.href\s*=\s*['"]\/[a-z]{4,30}\/[A-Za-z0-9]{6,8}['"]/ ascii
 
     condition:
         filesize < 1MB and
